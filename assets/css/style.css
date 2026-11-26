@@ -355,8 +355,8 @@ p { margin: 0; }
 /* Audiences */
 .audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: clamp(56px, 8vw, 96px); }
 .audience { background: var(--linen); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
-.audience-photos { display: grid; grid-template-columns: repeat(3, 1fr); height: 200px; }
-.audience-photos img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.audience-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 100%; height: clamp(180px, 17vw, 240px); overflow: hidden; }
+.audience-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 30%; filter: grayscale(1); }
 .audience-body { padding: clamp(24px, 3.5vw, 40px); display: grid; gap: 16px; align-content: start; }
 .audience h3 { font-size: var(--step-2); }
 .audience > .audience-body > p { color: var(--muted); }
