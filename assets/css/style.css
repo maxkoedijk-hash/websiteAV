@@ -471,14 +471,6 @@ details > div { padding: 0 48px 24px 0; color: var(--muted); display: grid; gap:
 .footer-links a:hover { color: var(--on-dark); }
 .footer-bottom { margin-top: 40px; padding-top: 24px; border-top: 1px solid rgba(243, 235, 227, .15); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: .88rem; }
 
-/* Concept label */
-.concept-pill {
-  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 30;
-  background: var(--espresso); color: var(--on-dark);
-  font-size: .78rem; font-weight: 600; padding: 7px 14px; border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(42, 32, 27, .2);
-}
-
 /* Motion */
 @media (prefers-reduced-motion: no-preference) {
   .collage figure { animation: rise .9s cubic-bezier(.2, .7, .2, 1) both; }
