@@ -357,7 +357,7 @@ p { margin: 0; }
 .audience { background: var(--linen); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
 .audience-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 100%; height: clamp(180px, 17vw, 240px); overflow: hidden; }
 .audience-photos img { width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 30%; filter: grayscale(1); }
-.audience-body { padding: clamp(24px, 3.5vw, 40px); display: grid; gap: 16px; align-content: start; }
+.audience-body { padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; gap: 16px; }
 .audience h3 { font-size: var(--step-2); }
 .audience > .audience-body > p { color: var(--muted); }
 .checks { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
@@ -368,7 +368,8 @@ p { margin: 0; }
 }
 .checks strong { display: block; font-weight: 600; }
 .checks span { color: var(--muted); font-size: .97rem; }
-.audience .btn { justify-self: start; margin-top: 8px; }
+.audience .btn { align-self: flex-start; margin-top: auto; }
+.audience .checks { margin-bottom: 8px; }
 @media (max-width: 860px) { .audiences { grid-template-columns: 1fr; } }
 
 /* Certified by Owner */
