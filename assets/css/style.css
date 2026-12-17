@@ -491,3 +491,6 @@ details > div { padding: 0 48px 24px 0; color: var(--muted); display: grid; gap:
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* Verborgen veld tegen spam (honeypot) */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

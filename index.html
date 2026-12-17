@@ -667,7 +667,10 @@
             <li><small>Adres</small><a href="https://www.google.com/maps/search/?api=1&amp;query=Wilgenweg+20-E+1031+HV+Amsterdam" target="_blank" rel="noopener">Wilgenweg 20-E, 1031 HV Amsterdam</a></li>
           </ul>
         </div>
-        <form class="form" id="contact-form" novalidate>
+        <form class="form" id="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+          <input type="hidden" name="form-name" value="contact">
+          <input type="hidden" name="taal" value="nl">
+          <p class="visually-hidden" aria-hidden="true"><label>Laat dit veld leeg <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
           <div class="form-row">
             <div class="field"><label for="f-first">Voornaam</label><input id="f-first" name="voornaam" autocomplete="given-name"></div>
             <div class="field"><label for="f-last">Achternaam</label><input id="f-last" name="achternaam" autocomplete="family-name"></div>

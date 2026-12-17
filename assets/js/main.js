@@ -3,11 +3,13 @@ const isEn = document.documentElement.lang === 'en';
 const T = isEn ? {
   soon: 'Sample coming soon', playing: 'Playing', failed: 'Could not play',
   email: 'Please enter a valid email address.',
-  formNote: 'Concept: the form will be connected at launch. Feel free to email us at contact@aiconicvoices.com.',
+  sending: 'Sending…', sent: 'Thanks! We’ve received your message and will be in touch soon.',
+  error: 'Something went wrong. Please try again or email us at contact@aiconicvoices.com.',
 } : {
   soon: 'Fragment volgt', playing: 'Speelt af', failed: 'Afspelen lukt niet',
   email: 'Vul een geldig e-mailadres in.',
-  formNote: 'Concept: het formulier wordt bij livegang gekoppeld. Mail ons gerust via contact@aiconicvoices.com.',
+  sending: 'Versturen…', sent: 'Bedankt! We hebben je bericht ontvangen en nemen snel contact met je op.',
+  error: 'Er ging iets mis. Probeer het opnieuw of mail ons via contact@aiconicvoices.com.',
 };
 
 // Mobiel menu
@@ -51,10 +53,10 @@ document.querySelectorAll('.play').forEach((btn) => {
   });
 });
 
-// Contactformulier: in dit concept nog niet gekoppeld aan een verzenddienst.
+// Contactformulier: Netlify Forms vangt het bericht op en mailt het door naar contact@aiconicvoices.com.
 const form = document.getElementById('contact-form');
 const note = document.getElementById('form-note');
-form?.addEventListener('submit', (e) => {
+form?.addEventListener('submit', async (e) => {
   e.preventDefault();
   const email = form.elements.email;
   if (!email.value || !email.checkValidity()) {
@@ -62,7 +64,23 @@ form?.addEventListener('submit', (e) => {
     email.focus();
     return;
   }
-  note.textContent = T.formNote;
+  const button = form.querySelector('button[type="submit"]');
+  button.disabled = true;
+  note.textContent = T.sending;
+  try {
+    const res = await fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString(),
+    });
+    if (!res.ok) throw new Error(res.status);
+    form.reset();
+    note.textContent = T.sent;
+  } catch {
+    note.textContent = T.error;
+  } finally {
+    button.disabled = false;
+  }
 });
 
 // Gezichten bovenaan: om de paar seconden zacht een ander gezicht uit de pool tonen.
