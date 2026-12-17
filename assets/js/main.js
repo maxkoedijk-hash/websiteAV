@@ -1,3 +1,15 @@
+// Teksten per taal (de pagina zet lang="nl" of lang="en").
+const isEn = document.documentElement.lang === 'en';
+const T = isEn ? {
+  soon: 'Sample coming soon', playing: 'Playing', failed: 'Could not play',
+  email: 'Please enter a valid email address.',
+  formNote: 'Concept: the form will be connected at launch. Feel free to email us at contact@aiconicvoices.com.',
+} : {
+  soon: 'Fragment volgt', playing: 'Speelt af', failed: 'Afspelen lukt niet',
+  email: 'Vul een geldig e-mailadres in.',
+  formNote: 'Concept: het formulier wordt bij livegang gekoppeld. Mail ons gerust via contact@aiconicvoices.com.',
+};
+
 // Mobiel menu
 const toggle = document.querySelector('.menu-toggle');
 const links = document.getElementById('nav-links');
@@ -19,7 +31,7 @@ document.querySelectorAll('.play').forEach((btn) => {
     const status = btn.closest('.voice, .case-voice').querySelector('.voice-status');
     const src = btn.dataset.sample;
     if (!src) {
-      status.textContent = 'Fragment volgt';
+      status.textContent = T.soon;
       return;
     }
     if (current && current.btn === btn && !current.audio.paused) {
@@ -32,8 +44,8 @@ document.querySelectorAll('.play').forEach((btn) => {
       current.status.textContent = '';
     }
     const audio = new Audio(src);
-    status.textContent = 'Speelt af';
-    audio.play().catch(() => { status.textContent = 'Afspelen lukt niet'; });
+    status.textContent = T.playing;
+    audio.play().catch(() => { status.textContent = T.failed; });
     audio.addEventListener('ended', () => { status.textContent = ''; });
     current = { btn, audio, status };
   });
@@ -46,20 +58,22 @@ form?.addEventListener('submit', (e) => {
   e.preventDefault();
   const email = form.elements.email;
   if (!email.value || !email.checkValidity()) {
-    note.textContent = 'Vul een geldig e-mailadres in.';
+    note.textContent = T.email;
     email.focus();
     return;
   }
-  note.textContent = 'Concept: het formulier wordt bij livegang gekoppeld. Mail ons gerust via contact@aiconicvoices.com.';
+  note.textContent = T.formNote;
 });
 
 // Gezichten bovenaan: om de paar seconden zacht een ander gezicht uit de pool tonen.
 const collage = document.querySelector('.collage');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (collage && !reduceMotion) {
+  // Map van de foto's afleiden uit de eerste foto, zodat het ook werkt op /en/.
+  const base = collage.querySelector('img').getAttribute('src').replace(/[^/]+$/, '');
   const pool = ['manuel', 'martine', 'alkan', 'machteld', 'joshua', 'shari', 'tom', 'zoe', 'hans',
     'annefleur', 'dasilvian', 'dominik', 'barbara', 'ferdi', 'cas', 'zineb', 'jules']
-    .map((n) => `assets/img/voices/${n}.jpg`);
+    .map((n) => `${base}${n}.jpg`);
   const slots = [...collage.querySelectorAll('figure')].map((fig) => {
     const first = fig.querySelector('img');
     const second = document.createElement('img');
@@ -104,7 +118,7 @@ document.querySelectorAll('.video-embed button[data-yt]').forEach((btn) => {
   btn.addEventListener('click', () => {
     const frame = document.createElement('iframe');
     frame.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
-    frame.title = btn.getAttribute('aria-label').replace('Speel de video van ', 'Video van ').replace(' af', '');
+    frame.title = btn.querySelector('img')?.alt || 'Video';
     frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     frame.allowFullscreen = true;
     btn.replaceWith(frame);
